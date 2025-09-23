@@ -1,7 +1,8 @@
-import { Body, Controller, Get, Param, Post, UsePipes, ValidationPipe } from '@nestjs/common';
+import { Body, Controller, Get, Headers, Param, Patch, Post, UsePipes, ValidationPipe } from '@nestjs/common';
 import { CreatePropertyDto } from './dto/createProperty.dto';
 import { ZodValidationPipe } from './pipes/zodValidationPipe';
 import { createPropertyZodDto } from './dto/createPropertyZod.dto';
+import { ParseIdPipe } from './pipes/paseIdPipe';
 
 @Controller('property')
 export class PropertyController {
@@ -20,5 +21,13 @@ export class PropertyController {
     @UsePipes(new ZodValidationPipe(createPropertyZodDto))
     createProperty(@Body() body: CreatePropertyDto) {
         return body;
+    }
+
+    @Patch(':id')
+
+    updeteProperty(@Param('id', ParseIdPipe) id,
+     @Body() body:CreatePropertyDto,
+    @Headers() headers) {
+        return headers;
     }
 }
